@@ -170,9 +170,11 @@ const PRODUCT_DATA = {
 async function main() {
   console.log('Start seeding...')
 
-  // Clear existing products
+  // Clear existing order items, orders, and products
+  await prisma.orderItem.deleteMany()
+  await prisma.order.deleteMany()
   await prisma.product.deleteMany()
-  console.log('Deleted existing products')
+  console.log('Deleted existing order items, orders, and products')
 
   const products = []
   for (let i = 1; i <= 4000; i++) {
